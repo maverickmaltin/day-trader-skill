@@ -1603,7 +1603,8 @@ def cmd_size(a):
     row("SHARES", "%d (%s in all, %.0f%% of the account)%s" % (whole, money(whole * a.entry), whole * a.entry / a.account * 100, " · held back by the size of the account" if capped else ""))
     if whole == 0:
         whole = math.floor(min(shares, a.account / a.entry) * 1000) / 1000
-        row("TOO BIG", "one share already risks more than that. If the broker sells part shares: %.3f shares, %s in all" % (whole, money(whole * a.entry)))
+        row("TOO BIG", "one share already %s. If the broker sells part shares: %.3f shares, %s in all" % (
+            "costs more than the whole account" if capped else "risks more than that", whole, money(whole * a.entry)))
     row("IF STOPPED", "you lose about %s" % money(whole * gap))
     row("IF IT GAPS", "past the stop by as much again, you lose about %s. Stops don't work while the market is closed" % money(whole * gap * 2))
     if a.target:
